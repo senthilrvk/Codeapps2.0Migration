@@ -137,29 +137,22 @@ namespace CodeAppsDataMigration.Migration
                     // ---------- UPI ----------
                     ("UPIFlag", "upiflag", "boolean"),
                     ("AcUPIOrderNo", "upiorderno", "integer"),
-
                     // ---------- Expense ----------
                     ("AccountHead_MonthExpenseFlag", "monthexpenseflag", "boolean"),
                     ("AccountHead_ExpenseAmt", "expenseamt", "numeric"),
-
                     // ---------- Supply ----------
                     ("AcField5", "supplytypecode", "text"),
-
                     // ---------- Others ----------
                     ("AcNoField2", "nextremainder", "integer"),
                      ("Type", "distance", "numeric"),
-
-                     //---------- remaining field --------
-
-                     
+                     //---------- remaining field --------                    
                   
                      ("BankYesNo", "supplytype", "text"),
-
                     // ---------- Branch ----------
                     ("branchid", "branchid", "bigint"),
                     ("mainbranchid", "mainbranchid", "bigint")
                 },
-               condition="where ac_id>53 and  branchid ="+nFromBranchId.ToString(),
+               condition="where (AC_Id > 55 or (AC_Id between 51 and 55 and StaffFlag = 1)) and branchid ="+nFromBranchId.ToString(),
                Constants = new Dictionary<string, object>{
                    {"bankflag",false},
                    {"district", ""},
