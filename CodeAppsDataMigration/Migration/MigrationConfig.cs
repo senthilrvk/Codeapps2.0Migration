@@ -152,7 +152,12 @@ namespace CodeAppsDataMigration.Migration
                     ("branchid", "branchid", "bigint"),
                     ("mainbranchid", "mainbranchid", "bigint")
                 },
-               condition="where (AC_Id > 55 or (AC_Id between 51 and 55 and StaffFlag = 1)) and branchid ="+nFromBranchId.ToString(),
+               condition="where (AC_Id > 55 " +
+                         " or (AC_Id between 51 and 55 and StaffFlag = 1) " +
+                         " or (AC_Id between 51 and 55 and (" +
+                         "       AC_Id in (select AcId from Issue where branchid = " + nFromBranchId.ToString() + ") " +
+                         "    or AC_Id in (select AC_Id from Receipt where branchid = " + nFromBranchId.ToString() + ")))) " +
+                         " and branchid =" + nFromBranchId.ToString(),
                Constants = new Dictionary<string, object>{
                    {"bankflag",false},
                    {"district", ""},
