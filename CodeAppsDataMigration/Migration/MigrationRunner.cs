@@ -432,9 +432,7 @@ namespace CodeAppsDataMigration.Migration
                 stringBuilder.Add(strQuery);
 
                 stringBuilder.Add($"UPDATE store{nMainBranchId} pm SET taxid = tx.taxid FROM tax tx WHERE tx.taxpercent = pm.taxpers AND pm.branchid = {nBranchId} and pm.mainbranchid = {nMainBranchId}");
-
-
-                stringBuilder.Add($"update receiptmain{nMainBranchId}    set paytermsid = 0  where branchid = {nBranchId} and mainbranchid = {nMainBranchId};");
+            
                 stringBuilder.Add($"update receiptdetails{nMainBranchId} set priceid    = 0  where branchid = {nBranchId} and mainbranchid = {nMainBranchId}");
 
                 // purchaseordermain
@@ -847,6 +845,15 @@ namespace CodeAppsDataMigration.Migration
                 strQuery = $"update outstanding{nMainBranchId} os    set sourcetype = 'Purchase'  where vprefixid=10 and branchid = {nBranchId} and mainbranchid = {nMainBranchId}";
                 strQuery += $" and os.acid in (select acid from accounthead{nMainBranchId} where supplierflag=true  and branchid={nBranchId});";
                 stringBuilder.Add(strQuery);
+
+
+                strQuery = $"update outstanding{nMainBranchId} os set uniquebillno =  rm.receiptid from receiptmain{nMainBranchId} rm where rm.paytermsid = os.uniquebillno";
+                strQuery += $"\n and os.branchid = rm.branchid and os.mainbranchid = rm.mainbranchid and os.billno=rm.receiptno and os.acid=rm.acid";
+                strQuery += $"\n and rm.branchid ={nBranchId}    and rm.mainbranchid ={nMainBranchId} and os.vprefixid=6;";
+                stringBuilder.Add(strQuery);
+
+                stringBuilder.Add($"update receiptmain{nMainBranchId}    set paytermsid = 0  where branchid = {nBranchId} and mainbranchid = {nMainBranchId};");
+
                 //issuereturnmain
 
                 stringBuilder.Add($"UPDATE issuereturnmain{nMainBranchId} im SET acid = ah.acid FROM accounthead{nMainBranchId} ah WHERE ah.tempid = im.acid AND im.branchid = {nBranchId} AND im.mainbranchid = {nMainBranchId}");
