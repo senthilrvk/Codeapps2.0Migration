@@ -296,6 +296,9 @@ namespace CodeAppsDataMigration.Migration
 
                 stringBuilder.Add($"UPDATE productsub{nMainBranchId} isub SET productid = pm.productid FROM productmain{nMainBranchId} pm WHERE pm.tempid = isub.productid AND isub.branchid = {nBranchId} and  isub.mainbranchid = {nMainBranchId} and pm.producttype='product'");
 
+
+                stringBuilder.Add($"UPDATE manufacture{nMainBranchId} mf SET manufacture_grpid = ca.categoryid FROM category ca WHERE ca.tempid = mf.manufacture_grpid AND mf.branchid = {nBranchId} and mf.mainbranchid = {nMainBranchId}  AND ca.branchid = {nBranchId} and ca.mainbranchid = {nMainBranchId}");
+
                 stringBuilder.Add($"UPDATE hsn{nMainBranchId} hs SET taxid = tx.taxid FROM tax tx WHERE hs.hsn_gstpers = tx.taxpercent  and hs.mainbranchid = {nMainBranchId} and hs.branchid={nBranchId} ");
 
                 // Sales
@@ -996,7 +999,7 @@ namespace CodeAppsDataMigration.Migration
                 strQuery += $"\n SET categorytypeid = CASE categorytypeid";
                 strQuery += $"\n WHEN 13 THEN 2";
                 strQuery += $"\n WHEN 11  THEN 4";//unit
-                //strQuery += $"\n WHEN 9  THEN 7";
+                strQuery += $"\n WHEN 16  THEN 6";//companygrp
                 //strQuery += $"\n WHEN 14 THEN 5";
                 //strQuery += $"\n WHEN 4  THEN 11";
                 //strQuery += $"\n WHEN 5  THEN 9";
