@@ -281,10 +281,14 @@ namespace CodeAppsDataMigration.Migration
                 stringBuilder.Add($"UPDATE accounthead{nMainBranchId} ah SET areaid = a.area_id FROM area a WHERE a.tempid = ah.areaid AND ah.branchid = {nBranchId} and ah.mainbranchid = {nMainBranchId} and a.mainbranchid={nMainBranchId}");
                 stringBuilder.Add($"UPDATE accounthead{nMainBranchId} ah SET bankflag = true  WHERE ah.supplytype = 'Yes' AND ah.branchid = {nBranchId} and ah.mainbranchid = {nMainBranchId}");
 
+                stringBuilder.Add($"UPDATE accounthead{nMainBranchId} ah SET categoryid = a.categoryid FROM category a WHERE a.tempid = ah.categoryid AND ah.branchid = {nBranchId} and ah.mainbranchid = {nMainBranchId} and a.mainbranchid={nMainBranchId}");
+
+
                 stringBuilder.Add($"UPDATE branch im SET acid = ah.acid FROM accounthead{nMainBranchId} ah WHERE ah.tempid = im.acid AND im.branchid = {nBranchId} and im.mainbranchid = {nMainBranchId}");
 
                 stringBuilder.Add($"UPDATE productmain{nMainBranchId} pm SET categoryid = ca.categoryid FROM category ca WHERE ca.branchid ={nBranchId} and  ca.tempid = pm.categoryid AND pm.branchid = {nBranchId} and pm.mainbranchid = {nMainBranchId}");
                 stringBuilder.Add($"UPDATE productmain{nMainBranchId} pm SET unitid     = ca.categoryid     FROM category ca WHERE ca.branchid ={nBranchId} and  ca.tempid = pm.unitid     AND pm.branchid = {nBranchId} and pm.mainbranchid = {nMainBranchId}");
+                stringBuilder.Add($"UPDATE productmain{nMainBranchId} pm SET groupid    = ca.categoryid     FROM category ca WHERE ca.branchid ={nBranchId} and  ca.tempid = pm.groupid    AND pm.branchid = {nBranchId} and pm.mainbranchid = {nMainBranchId}");
 
                 stringBuilder.Add($"UPDATE productmain{nMainBranchId} pm SET taxid = tx.taxid FROM tax tx WHERE tx.taxpercent = pm.prodlinkeshopid AND pm.branchid = {nBranchId} and pm.mainbranchid = {nMainBranchId}");
                 stringBuilder.Add($"UPDATE productmain{nMainBranchId} pm SET manufacture_id = mf.manufacture_id FROM manufacture{nMainBranchId} mf WHERE mf.tempid = pm.manufacture_id AND pm.branchid = {nBranchId} and pm.mainbranchid = {nMainBranchId}");
@@ -997,11 +1001,11 @@ namespace CodeAppsDataMigration.Migration
 
                 strQuery = $" UPDATE category";
                 strQuery += $"\n SET categorytypeid = CASE categorytypeid";
-                strQuery += $"\n WHEN 13 THEN 2";
+                strQuery += $"\n WHEN 13  THEN 2";
                 strQuery += $"\n WHEN 11  THEN 4";//unit
                 strQuery += $"\n WHEN 16  THEN 6";//companygrp
-                //strQuery += $"\n WHEN 14 THEN 5";
-                //strQuery += $"\n WHEN 4  THEN 11";
+                strQuery += $"\n WHEN 12  THEN 7";//accounthead
+                strQuery += $"\n WHEN 15  THEN 8";//schedule
                 //strQuery += $"\n WHEN 5  THEN 9";
                 //strQuery += $"\n WHEN 6  THEN 10";
                 //strQuery += $"\n WHEN 7  THEN 12";
